@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reel Mood · Movie Review Sentiment</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="masthead">
+      <div class="brand"><span class="mark">RM</span> Reel Mood</div>
+      <div class="meta">
+        <span class="pill">classical NLP</span>
+        <span id="model-name" class="muted">loading model…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <p class="eyebrow">Sentiment screening for film reviews</p>
+        <h1>Read the room<br /><em>before the credits.</em></h1>
+        <p class="lede">
+          Paste a review and the pipeline weighs word patterns and handcrafted style
+          signals. Every prediction shows the terms that pushed it.
+        </p>
+        <div id="metric-strip" class="metric-strip"></div>
+      </section>
+
+      <section class="card workspace">
+        <div class="card-head">
+          <h2>Score a review</h2>
+          <span id="char-count" class="counter">0 characters</span>
+        </div>
+        <label class="sr-only" for="review">Movie review text</label>
+        <textarea
+          id="review"
+          maxlength="20000"
+          placeholder="The performances are wonderful, but the pacing drags…"
+        ></textarea>
+
+        <div class="controls">
+          <div class="threshold">
+            <label for="threshold">Decision threshold <strong id="threshold-value">0.50</strong></label>
+            <input id="threshold" type="range" min="0.10" max="0.90" step="0.05" value="0.50" />
+            <p class="hint">Lower thresholds call more reviews positive.</p>
+          </div>
+          <button id="predict" class="primary">Analyse review <span>→</span></button>
+        </div>
+
+        <div class="examples">
+          <span class="muted small">Try an example:</span>
+          <div id="example-buttons" class="example-buttons"></div>
+        </div>
+      </section>
+
+      <section id="result" class="card result-card hidden" aria-live="polite">
+        <div class="result-top">
+          <div>
+            <p class="eyebrow">Prediction</p>
+            <h2 id="sentiment" class="sentiment">—</h2>
+            <p id="confidence" class="confidence"></p>
+          </div>
+          <div class="gauge">
+            <div id="gauge-ring" class="gauge-ring">
+              <span id="positive-prob">0%</span>
+            </div>
+            <span class="muted small">positive probability</span>
+          </div>
+        </div>
+
+        <div class="probability-bars">
+          <div class="probability-row">
+            <span>Negative</span>
+            <div class="track"><div id="negative-bar" class="fill negative"></div></div>
+            <span id="negative-value">0.00</span>
+          </div>
+          <div class="probability-row">
+            <span>Positive</span>
+            <div class="track"><div id="positive-bar" class="fill positive"></div></div>
+            <span id="positive-value">0.00</span>
+          </div>
+        </div>
+
+        <div class="terms">
+          <h3>Terms that moved the score</h3>
+          <p class="muted small">Contribution of each term in the cleaned review.</p>
+          <div id="term-list" class="term-list"></div>
+        </div>
+      </section>
+
+      <section class="card model-card">
+        <div class="card-head">
+          <h2>Under the hood</h2>
+          <span class="pill muted-pill">reproducible</span>
+        </div>
+        <p class="muted">
+          Word 1–2 gram TF-IDF is combined with ten text statistics. Four linear /
+          probabilistic candidates compete under stratified 5-fold CV.
+        </p>
+        <div id="feature-list" class="feature-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Movie Review Sentiment Pipeline</span>
+      <span>MIT · benchmark project</span>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
